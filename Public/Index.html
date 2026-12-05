@@ -1,1 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  body {
+    background: #111214;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #snow-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #home {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 2rem;
+    gap: 1.8rem;
+  }
+
+  .logo { text-align: center; }
+  .logo h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .logo p {
+    font-size: 0.75rem;
+    color: #4b5260;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .search-wrap {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .search-box {
+    display: flex;
+    background: #1a1d22;
+    border: 1px solid #2a2d35;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 3px rgba(74,144,217,0.12);
+  }
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    padding: 1rem 1.2rem;
+  }
+  .search-box input::placeholder { color: #3d4250; }
+  .search-box button {
+    background: #2a2d35;
+    border: none;
+    border-left: 1px solid #333740;
+    cursor: pointer;
+    padding: 0 1.4rem;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .search-box button:hover { background: #333740; color: #fff; }
+
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+  }
+  .quick button {
+    background: #1a1d22;
+    border: 1px solid #2a2d35;
+    color: #4b5260;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quick button:hover { border-color: #4a90d9; color: #4a90d9; }
+
+  #proxy-screen {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+  }
+
+  #top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #1a1d22;
+    border-bottom: 1px solid #2a2d35;
+    padding: 0.5rem 0.75rem;
+    flex-shrink: 0;
+  }
+  #back-btn {
+    background: #2a2d35;
+    border: none;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  #back-btn:hover { background: #333740; }
+  #bar-input {
+    flex: 1;
+    background: #111214;
+    border: 1px solid #2a2d35;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+  }
+  #bar-input:focus { border-color: #4a90d9; }
+  #bar-go {
+    background: #2a2d35;
+    border: none;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  #bar-go:hover { background: #333740; }
+
+  #proxy-frame {
+    flex: 1;
+    border: none;
+    width: 100%;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow-canvas"></canvas>
+
+<div id="home">
+  <div class="logo">
+    <h1>Study Hub</h1>
+    <p>Private Browsing</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <input id="url-input" type="text" placeholder="Enter a URL or search…" autocomplete="off" spellcheck="false"/>
+      <button onclick="go()">Go →</button>
+    </div>
+    <div class="quick">
+      <button onclick="visit('https://youtube.com')">YouTube</button>
+      <button onclick="visit('https://wikipedia.org')">Wikipedia</button>
+      <button onclick="visit('https://reddit.com')">Reddit</button>
+      <button onclick="visit('https://github.com')">GitHub</button>
+      <button onclick="visit('https://duckduckgo.com')">DuckDuckGo</button>
+      <button onclick="visit('https://twitch.tv')">Twitch</button>
+    </div>
+  </div>
+</div>
+
+<div id="proxy-screen">
+  <div id="top-bar">
+    <button id="back-btn" onclick="goHome()">← Home</button>
+    <input id="bar-input" type="text" placeholder="Enter URL or search…" onkeydown="if(event.key==='Enter')barGo()"/>
+    <button id="bar-go" onclick="barGo()">Go</button>
+  </div>
+  <iframe id="proxy-frame"
+    sandbox="allow-forms allow-modals allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation">
+  </iframe>
+</div>
+
+<script src="/scramjet.js"></script>
+<script src="/scramjet.worker.js"></script>
+
+<script>
+  /* ── SNOW ── */
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = innerWidth;
+  let H = canvas.height = innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = innerWidth;
+    H = canvas.height = innerHeight;
+  });
+  const flakes = Array.from({length: 160}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 2.5 + 0.5,
+    sp: Math.random() * 1 + 0.3,
+    sw: Math.random() * 0.5 - 0.25,
+    o: Math.random() * 0.4 + 0.1
+  }));
+  function drawSnow() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      ctx.globalAlpha = f.o;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      f.y += f.sp;
+      f.x += f.sw;
+      if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+      if (f.x > W) f.x = 0;
+      if (f.x < 0) f.x = W;
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+
+  /* ── PROXY ── */
+  const iframe = document.getElementById('proxy-frame');
+  let controller = null;
+  let frame = null;
+
+  async function setupScramjet(url) {
+    if (!controller) {
+      await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      await navigator.serviceWorker.ready;
+
+      controller = new ScramjetController({
+        prefix: '/scramjet/',
+        config: '/scramjet.config.js',
+        bundle: '/scramjet.bundle.js',
+        worker: '/scramjet.worker.js',
+      });
+      await controller.init();
+    }
+    if (!frame) {
+      frame = controller.createFrame(iframe);
+    }
+    frame.go(url);
+  }
+
+  function normalizeURL(val) {
+    val = val.trim();
+    if (!val) return null;
+    if (/^https?:\/\//i.test(val)) return val;
+    if (/^[a-z0-9-]+\.[a-z]{2,}/i.test(val)) return 'https://' + val;
+    return 'https://duckduckgo.com/?q=' + encodeURIComponent(val);
+  }
+
+  function visit(url) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('proxy-screen').style.display = 'flex';
+    document.getElementById('bar-input').value = url;
+    setupScramjet(url);
+  }
+
+  function go() {
+    const url = normalizeURL(document.getElementById('url-input').value);
+    if (url) visit(url);
+  }
+
+  function barGo() {
+    const url = normalizeURL(document.getElementById('bar-input').value);
+    if (url) {
+      document.getElementById('bar-input').value = url;
+      if (frame) frame.go(url);
+    }
+  }
+
+  function goHome() {
+    document.getElementById('proxy-screen').style.display = 'none';
+    document.getElementById('home').style.display = 'flex';
+  }
+
+  document.getElementById('url-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') go();
+  });
+</script>
+</body>
+</html>
