@@ -1,230 +1,323 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Charlie's Web</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
-  :root{
-    --bg:hsl(220 15% 8%); --fg:hsl(220 10% 95%); --muted:hsl(220 10% 60%);
-    --primary:hsl(200 80% 60%); --glass:hsla(220,15%,15%,0.6); --border:hsla(220,15%,25%,0.5);
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111214;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:ui-sans-serif,system-ui,sans-serif;color:var(--fg);min-height:100vh;
-    background:radial-gradient(ellipse at top,hsl(220 15% 12%) 0%,transparent 50%),
-      radial-gradient(ellipse at bottom,hsl(220 15% 6%) 0%,transparent 50%),var(--bg);
-    overflow-x:hidden;}
-  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
-    animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl);opacity:0}
-  @keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:var(--o);transform:scale(1)}}
-  .container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px}
-  .glass{background:linear-gradient(135deg,var(--glass),hsla(220,15%,15%,0.3));
-    backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:14px;
-    box-shadow:0 8px 32px hsla(220,15%,5%,0.4);}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;flex:1}
-  .tab,.icon-btn{background:transparent;border:none;color:var(--muted);padding:8px 14px;
-    border-radius:10px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-  .tab.active{background:hsla(200,80%,60%,0.2);color:var(--primary)}
-  .tab:hover{background:hsla(220,15%,30%,0.4);color:var(--fg)}
-  .tab .x{margin-left:6px;opacity:.6}
-  .tab .x:hover{color:#f55;opacity:1}
-  .icon-btn{padding:10px;background:var(--glass);border:1px solid var(--border)}
-  .hero{text-align:center;padding:60px 16px 30px}
-  .hero h1{font-size:clamp(32px,6vw,56px);font-weight:800;letter-spacing:-.02em;
-    text-shadow:0 0 20px hsla(200,80%,60%,0.5);margin-bottom:8px}
-  .hero p{color:var(--muted);font-family:ui-monospace,monospace;margin-bottom:32px}
-  .search{display:flex;align-items:center;gap:8px;padding:8px;max-width:640px;margin:0 auto}
-  .search input{flex:1;background:transparent;border:none;outline:none;color:var(--fg);font-size:16px;padding:10px 12px}
-  .search button{background:hsla(200,80%,60%,0.2);color:var(--primary);border:none;
-    padding:10px 14px;border-radius:8px;cursor:pointer;font-size:18px}
-  .search button:hover{background:hsla(200,80%,60%,0.35)}
-  section.hub{margin:24px 0}
-  .section-title{margin-bottom:14px;padding:0 4px}
-  .section-title h2{font-size:22px;font-weight:700}
-  .section-title small{color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-  .card{padding:20px;text-align:center;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
-  .card:hover{transform:translateY(-4px) scale(1.03);border-color:hsla(200,80%,60%,0.5);
-    box-shadow:0 12px 40px hsla(220,15%,5%,0.5),0 0 30px hsla(200,80%,60%,0.15)}
-  .card .emoji{font-size:36px;margin-bottom:8px;display:block}
-  .card .name{font-size:14px;font-weight:600}
-  footer{text-align:center;padding:30px;color:var(--muted);font-family:ui-monospace,monospace;font-size:13px}
-  .frame-wrap{padding:16px}
-  .frame-wrap iframe{width:100%;height:80vh;border:none;border-radius:10px;background:#fff}
-  .status{font-size:12px;color:var(--muted);text-align:center;padding:6px}
+
+  #snow-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #home {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 2rem;
+    gap: 1.8rem;
+  }
+
+  .logo { text-align: center; }
+  .logo h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .logo p {
+    font-size: 0.75rem;
+    color: #4b5260;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .search-wrap {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .search-box {
+    display: flex;
+    background: #1a1d22;
+    border: 1px solid #2a2d35;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 3px rgba(74,144,217,0.12);
+  }
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    padding: 1rem 1.2rem;
+  }
+  .search-box input::placeholder { color: #3d4250; }
+  .search-box button {
+    background: #2a2d35;
+    border: none;
+    border-left: 1px solid #333740;
+    cursor: pointer;
+    padding: 0 1.4rem;
+    color: #c8cdd6;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .search-box button:hover { background: #333740; color: #fff; }
+
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+  }
+  .quick button {
+    background: #1a1d22;
+    border: 1px solid #2a2d35;
+    color: #4b5260;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quick button:hover { border-color: #4a90d9; color: #4a90d9; }
+
+  #proxy-screen {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+  }
+
+  #top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #1a1d22;
+    border-bottom: 1px solid #2a2d35;
+    padding: 0.5rem 0.75rem;
+    flex-shrink: 0;
+  }
+  #back-btn {
+    background: #2a2d35;
+    border: none;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  #back-btn:hover { background: #333740; }
+  #bar-input {
+    flex: 1;
+    background: #111214;
+    border: 1px solid #2a2d35;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+  }
+  #bar-input:focus { border-color: #4a90d9; }
+  #bar-go {
+    background: #2a2d35;
+    border: none;
+    color: #c8cdd6;
+    border-radius: 8px;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  #bar-go:hover { background: #333740; }
+
+  #proxy-frame {
+    flex: 1;
+    border: none;
+    width: 100%;
+    background: #fff;
+  }
 </style>
 </head>
 <body>
-<div class="stars" id="stars"></div>
 
-<div class="container">
-  <div class="topbar">
-    <div class="glass tabs" id="tabs">
-      <button class="tab active" data-tabid="home">🏠 Home</button>
-    </div>
-    <button class="icon-btn" id="cloakBtn" title="Cloak">🛡️</button>
+<canvas id="snow-canvas"></canvas>
+
+<div id="home">
+  <div class="logo">
+    <h1>Study Hub</h1>
+    <p>Private Browsing</p>
   </div>
 
-  <div id="home-view">
-    <div class="hero">
-      <h1>Charlie's Web</h1>
-      <p>// Powered by Scramjet • Real proxy • Unblocked</p>
-      <div class="glass search">
-        <span style="margin-left:10px">🔍</span>
-        <input id="searchInput" placeholder="Enter URL or search..." />
-        <button id="searchBtn">→</button>
-      </div>
-      <div class="status" id="status">Initializing proxy…</div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <input id="url-input" type="text" placeholder="Enter a URL or search…" autocomplete="off" spellcheck="false"/>
+      <button onclick="go()">Go →</button>
     </div>
-
-    <section class="hub">
-      <div class="section-title"><h2>Apps Hub</h2><small>Quick access</small></div>
-      <div class="grid" id="appsGrid"></div>
-    </section>
-
-    <section class="hub">
-      <div class="section-title"><h2>Games Hub</h2><small>Play unblocked</small></div>
-      <div class="grid" id="gamesGrid"></div>
-    </section>
-
-    <footer>// For educational purposes only</footer>
-  </div>
-
-  <div id="frame-view" style="display:none" class="glass frame-wrap">
-    <iframe id="proxyFrame"></iframe>
+    <div class="quick">
+      <button onclick="visit('https://youtube.com')">YouTube</button>
+      <button onclick="visit('https://wikipedia.org')">Wikipedia</button>
+      <button onclick="visit('https://reddit.com')">Reddit</button>
+      <button onclick="visit('https://github.com')">GitHub</button>
+      <button onclick="visit('https://duckduckgo.com')">DuckDuckGo</button>
+      <button onclick="visit('https://twitch.tv')">Twitch</button>
+    </div>
   </div>
 </div>
 
-<!-- Scramjet bootstrap -->
-<script src="/baremux/index.js"></script>
-<script src="/scram/scramjet.controller.js"></script>
+<div id="proxy-screen">
+  <div id="top-bar">
+    <button id="back-btn" onclick="goHome()">← Home</button>
+    <input id="bar-input" type="text" placeholder="Enter URL or search…" onkeydown="if(event.key==='Enter')barGo()"/>
+    <button id="bar-go" onclick="barGo()">Go</button>
+  </div>
+  <iframe id="proxy-frame"
+    sandbox="allow-forms allow-modals allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation">
+  </iframe>
+</div>
+
+<script src="/scramjet.js"></script>
+<script src="/scramjet.worker.js"></script>
+
 <script>
-  const { ScramjetController } = $scramjetLoadController();
-  const scramjet = new ScramjetController({
-    files: {
-      wasm: "/scram/scramjet.wasm.js",
-      worker: "/scram/scramjet.worker.js",
-      client: "/scram/scramjet.client.js",
-      shared: "/scram/scramjet.shared.js",
-      sync: "/scram/scramjet.sync.js"
+  /* ── SNOW ── */
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = innerWidth;
+  let H = canvas.height = innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = innerWidth;
+    H = canvas.height = innerHeight;
+  });
+  const flakes = Array.from({length: 160}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 2.5 + 0.5,
+    sp: Math.random() * 1 + 0.3,
+    sw: Math.random() * 0.5 - 0.25,
+    o: Math.random() * 0.4 + 0.1
+  }));
+  function drawSnow() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      ctx.globalAlpha = f.o;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      f.y += f.sp;
+      f.x += f.sw;
+      if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+      if (f.x > W) f.x = 0;
+      if (f.x < 0) f.x = W;
     }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+
+  /* ── PROXY ── */
+  const iframe = document.getElementById('proxy-frame');
+  let controller = null;
+  let frame = null;
+
+  async function setupScramjet(url) {
+    if (!controller) {
+      await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      await navigator.serviceWorker.ready;
+
+      controller = new ScramjetController({
+        prefix: '/scramjet/',
+        config: '/scramjet.config.js',
+        bundle: '/scramjet.bundle.js',
+        worker: '/scramjet.worker.js',
+      });
+      await controller.init();
+    }
+    if (!frame) {
+      frame = controller.createFrame(iframe);
+    }
+    frame.go(url);
+  }
+
+  function normalizeURL(val) {
+    val = val.trim();
+    if (!val) return null;
+    if (/^https?:\/\//i.test(val)) return val;
+    if (/^[a-z0-9-]+\.[a-z]{2,}/i.test(val)) return 'https://' + val;
+    return 'https://duckduckgo.com/?q=' + encodeURIComponent(val);
+  }
+
+  function visit(url) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('proxy-screen').style.display = 'flex';
+    document.getElementById('bar-input').value = url;
+    setupScramjet(url);
+  }
+
+  function go() {
+    const url = normalizeURL(document.getElementById('url-input').value);
+    if (url) visit(url);
+  }
+
+  function barGo() {
+    const url = normalizeURL(document.getElementById('bar-input').value);
+    if (url) {
+      document.getElementById('bar-input').value = url;
+      if (frame) frame.go(url);
+    }
+  }
+
+  function goHome() {
+    document.getElementById('proxy-screen').style.display = 'none';
+    document.getElementById('home').style.display = 'flex';
+  }
+
+  document.getElementById('url-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') go();
   });
-  scramjet.init("/sw.js").then(async () => {
-    const { BareMuxConnection } = await import("/baremux/index.mjs");
-    const connection = new BareMuxConnection("/baremux/worker.js");
-    await connection.setTransport("/epoxy/index.mjs", [{ wisp: (location.protocol === "https:" ? "wss" : "ws") + "://" + location.host + "/bare/" }]);
-    document.getElementById("status").textContent = "✓ Proxy ready";
-  }).catch(err => {
-    document.getElementById("status").textContent = "Proxy init failed: " + err.message;
-    console.error(err);
-  });
-
-  function encodeUrl(url) {
-    return scramjet.encodeUrl(url);
-  }
-  window.__encodeUrl = encodeUrl;
-</script>
-
-<script>
-  // Stars
-  const starsEl = document.getElementById('stars');
-  for(let i=0;i<80;i++){
-    const s=document.createElement('div');s.className='star';
-    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
-    s.style.setProperty('--d',(2+Math.random()*4)+'s');
-    s.style.setProperty('--dl',(Math.random()*4)+'s');
-    s.style.setProperty('--o',(0.3+Math.random()*0.7));
-    starsEl.appendChild(s);
-  }
-
-  const apps = [
-    {n:'TikTok',e:'🎵',u:'https://www.tiktok.com'},
-    {n:'Snapchat',e:'👻',u:'https://www.snapchat.com'},
-    {n:'Instagram',e:'📷',u:'https://www.instagram.com'},
-    {n:'Discord',e:'💬',u:'https://discord.com/app'},
-    {n:'YouTube',e:'▶️',u:'https://www.youtube.com'},
-    {n:'Reddit',e:'🔶',u:'https://www.reddit.com'},
-  ];
-  const games = [
-    {n:'Roblox',e:'🎮',u:'https://www.roblox.com'},
-    {n:'Minecraft',e:'⛏️',u:'https://classic.minecraft.net'},
-    {n:'Slope',e:'🔴',u:'https://slope-game.github.io'},
-    {n:'1v1.LOL',e:'🔫',u:'https://1v1.lol'},
-    {n:'Retro Bowl',e:'🏈',u:'https://retrobowl.app'},
-    {n:'Subway Surfers',e:'🏃',u:'https://subwaysurf.io'},
-  ];
-
-  function renderGrid(id,items){
-    const g=document.getElementById(id);
-    items.forEach(it=>{
-      const c=document.createElement('div');c.className='glass card';
-      c.innerHTML=`<span class="emoji">${it.e}</span><div class="name">${it.n}</div>`;
-      c.onclick=()=>openInTab(it.u, it.n);
-      g.appendChild(c);
-    });
-  }
-  renderGrid('appsGrid',apps);
-  renderGrid('gamesGrid',games);
-
-  const tabsEl=document.getElementById('tabs');
-  const homeView=document.getElementById('home-view');
-  const frameView=document.getElementById('frame-view');
-  const frame=document.getElementById('proxyFrame');
-  const tabs=[]; let activeId='home';
-
-  function render(){
-    tabsEl.innerHTML='';
-    const home=document.createElement('button');
-    home.className='tab'+(activeId==='home'?' active':'');
-    home.innerHTML='🏠 Home';
-    home.onclick=()=>{activeId='home';update();};
-    tabsEl.appendChild(home);
-    tabs.forEach(t=>{
-      const b=document.createElement('button');
-      b.className='tab'+(activeId===t.id?' active':'');
-      b.innerHTML=`${t.title}<span class="x">✕</span>`;
-      b.onclick=(e)=>{
-        if(e.target.classList.contains('x')){
-          const i=tabs.findIndex(x=>x.id===t.id);
-          tabs.splice(i,1);
-          if(activeId===t.id) activeId=tabs.length?tabs[Math.max(0,i-1)].id:'home';
-        } else { activeId=t.id; }
-        render();update();
-      };
-      tabsEl.appendChild(b);
-    });
-  }
-  function update(){
-    const t=tabs.find(x=>x.id===activeId);
-    if(t){homeView.style.display='none';frameView.style.display='block';frame.src=window.__encodeUrl(t.url);}
-    else {homeView.style.display='block';frameView.style.display='none';frame.src='about:blank';}
-    render();
-  }
-  function openInTab(url, title){
-    const id='t'+Date.now();
-    tabs.push({id,title,url});activeId=id;update();
-  }
-
-  document.getElementById('searchBtn').onclick=doSearch;
-  document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-  function doSearch(){
-    const inp=document.getElementById('searchInput');
-    const q=inp.value.trim(); if(!q) return;
-    const isUrl=q.includes('.')&&!q.includes(' ');
-    const url=isUrl?(q.startsWith('http')?q:'https://'+q):'https://duckduckgo.com/?q='+encodeURIComponent(q);
-    let title; try{title=isUrl?new URL(url).hostname:'Search: '+q;}catch(_){title=q;}
-    openInTab(url, title);
-    inp.value='';
-  }
-
-  document.getElementById('cloakBtn').onclick=()=>{
-    const t=prompt('Page title:', "Google Classroom");
-    if(t) document.title=t;
-  };
-
-  render();
 </script>
 </body>
 </html>
